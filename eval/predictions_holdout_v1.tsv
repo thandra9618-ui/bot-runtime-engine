@@ -1,0 +1,39 @@
+utterance	expected	predicted	confidence
+hello	greeting	greeting	0.777
+hi, is anyone there	greeting	greeting	0.777
+good morning	greeting	greeting	0.865
+bye now	goodbye	goodbye	0.777
+that's everything, bye	goodbye	goodbye	0.777
+thanks for your help	thanks	thanks	0.777
+great, thank you	thanks	thanks	0.97
+where is order 334455	check_order_status	check_order_status	0.715
+my order still hasn't arrived	check_order_status	fallback	0.4
+any update on my delivery	check_order_status	change_address	0.451
+track my parcel please	check_order_status	check_order_status	0.82
+how long until my order arrives	check_order_status	check_order_status	0.715
+when is my package coming	check_order_status	fallback	0.0
+i need to change the address on my order	change_address	change_address	0.624
+wrong eircode on my delivery	change_address	change_address	0.479
+update my delivery address	change_address	change_address	0.889
+can you send it to a new address	change_address	change_address	0.973
+cancel order 998877	cancel_order	cancel_order	0.789
+i don't want my order anymore, cancel it	cancel_order	cancel_order	0.507
+how do i cancel my order	cancel_order	cancel_order	0.789
+please call me back this evening	book_callback	book_callback	0.864
+can someone phone me	book_callback	book_callback	0.451
+request a callback	book_callback	book_callback	0.865
+can i speak to an actual person	speak_to_agent	speak_to_agent	0.632
+get me a human	speak_to_agent	speak_to_agent	0.835
+i need to talk to customer service	speak_to_agent	fallback	0.0
+connect me with an agent	speak_to_agent	speak_to_agent	0.798
+yes	affirm	affirm	0.798
+correct	affirm	affirm	0.727
+ok do it	affirm	affirm	0.945
+no	deny	deny	0.798
+no don't	deny	deny	0.798
+forget about it	cancel_flow	cancel_flow	0.865
+stop	cancel_flow	cancel_flow	0.632
+what time do you open	fallback	fallback	0.0
+i like turtles	fallback	fallback	0.0
+qwerty	fallback	fallback	0.0
+how much is shipping to france	fallback	fallback	0.0

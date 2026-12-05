@@ -1,0 +1,53 @@
+utterance	expected	predicted	confidence
+hiya	greeting	fallback	0.0
+hello there	greeting	greeting	0.777
+good afternoon	greeting	greeting	0.865
+hey, quick question	greeting	greeting	0.699
+ok thanks bye	goodbye	fallback	0.299
+that's all, goodbye	goodbye	goodbye	0.97
+see you later	goodbye	goodbye	0.865
+cheers, thanks a million	thanks	thanks	0.507
+thank you so much	thanks	thanks	0.97
+my parcel hasn't arrived yet	check_order_status	check_order_status	0.632
+when will my order arrive	check_order_status	check_order_status	0.715
+can you track order 553201	check_order_status	check_order_status	0.796
+what's the status of my delivery	check_order_status	fallback	0.0
+has my order shipped	check_order_status	check_order_status	0.848
+is my package on the way	check_order_status	fallback	0.0
+i ordered last week and nothing has come	check_order_status	fallback	0.4
+where's my stuff	check_order_status	check_order_status	0.632
+i moved house, need to update my address	change_address	change_address	0.889
+please deliver to a different address	change_address	change_address	0.491
+my eircode is wrong on the order	change_address	fallback	0.32
+can i redirect my parcel	change_address	fallback	0.381
+change the delivery address to D02 X285	change_address	change_address	0.988
+send it to my work address instead	change_address	change_address	0.798
+i want to cancel order 123456	cancel_order	cancel_order	0.789
+please cancel it, i don't want it anymore	cancel_order	cancel_order	0.559
+can i get a refund and cancel	cancel_order	cancel_order	0.865
+cancel my purchase	cancel_order	cancel_order	0.699
+stop my order from being sent	cancel_order	fallback	0.301
+can you ring me tomorrow	book_callback	book_callback	0.632
+i'd like a call back please	book_callback	book_callback	0.864
+please phone me on 087 123 4567	book_callback	fallback	0.301
+book a callback for this afternoon	book_callback	book_callback	0.982
+give me a call when you can	book_callback	book_callback	0.632
+let me speak to a human	speak_to_agent	speak_to_agent	0.835
+i want an operator	speak_to_agent	speak_to_agent	0.798
+can i talk to someone real	speak_to_agent	speak_to_agent	0.865
+put me through to customer service	speak_to_agent	fallback	0.0
+transfer me to an agent now	speak_to_agent	speak_to_agent	0.798
+yes please	affirm	affirm	0.85
+yep that's correct	affirm	affirm	0.939
+sure, go for it	affirm	affirm	0.632
+that's right	affirm	affirm	0.865
+no thanks	deny	fallback	0.412
+nope	deny	deny	0.798
+no, that's wrong	deny	deny	0.909
+never mind	cancel_flow	cancel_flow	0.865
+forget it	cancel_flow	cancel_flow	0.865
+let's start over	cancel_flow	cancel_flow	0.865
+what's the weather like	fallback	fallback	0.0
+do you sell bicycles	fallback	fallback	0.0
+asdfgh	fallback	fallback	0.0
+tell me a joke	fallback	fallback	0.0

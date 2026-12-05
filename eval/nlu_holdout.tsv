@@ -1,0 +1,40 @@
+# HOLD-OUT set: written before the v2 vocabulary change and never used for tuning.
+# utterance<TAB>expected_intent
+hello	greeting
+hi, is anyone there	greeting
+good morning	greeting
+bye now	goodbye
+that's everything, bye	goodbye
+thanks for your help	thanks
+great, thank you	thanks
+where is order 334455	check_order_status
+my order still hasn't arrived	check_order_status
+any update on my delivery	check_order_status
+track my parcel please	check_order_status
+how long until my order arrives	check_order_status
+when is my package coming	check_order_status
+i need to change the address on my order	change_address
+wrong eircode on my delivery	change_address
+update my delivery address	change_address
+can you send it to a new address	change_address
+cancel order 998877	cancel_order
+i don't want my order anymore, cancel it	cancel_order
+how do i cancel my order	cancel_order
+please call me back this evening	book_callback
+can someone phone me	book_callback
+request a callback	book_callback
+can i speak to an actual person	speak_to_agent
+get me a human	speak_to_agent
+i need to talk to customer service	speak_to_agent
+connect me with an agent	speak_to_agent
+yes	affirm
+correct	affirm
+ok do it	affirm
+no	deny
+no don't	deny
+forget about it	cancel_flow
+stop	cancel_flow
+what time do you open	fallback
+i like turtles	fallback
+qwerty	fallback
+how much is shipping to france	fallback

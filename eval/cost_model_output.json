@@ -1,0 +1,47 @@
+{
+  "shared_per_million_turns": {
+    "dynamodb": 0.75,
+    "sqs": 0.52,
+    "api_gateway": 1.0,
+    "total": 2.27
+  },
+  "scenarios": [
+    {
+      "turns_per_month": 1000000,
+      "peak_rps": 1.5,
+      "lambda_512mb_x86": 0.41,
+      "lambda_512mb_arm": 0.37,
+      "fargate_0.5vcpu_1gb": 36.04,
+      "fargate_tasks": 2,
+      "shared_ddb_sqs_api": 2.27
+    },
+    {
+      "turns_per_month": 10000000,
+      "peak_rps": 15.2,
+      "lambda_512mb_x86": 4.08,
+      "lambda_512mb_arm": 3.67,
+      "fargate_0.5vcpu_1gb": 36.04,
+      "fargate_tasks": 2,
+      "shared_ddb_sqs_api": 22.7
+    },
+    {
+      "turns_per_month": 50000000,
+      "peak_rps": 76.1,
+      "lambda_512mb_x86": 20.4,
+      "lambda_512mb_arm": 18.35,
+      "fargate_0.5vcpu_1gb": 36.04,
+      "fargate_tasks": 2,
+      "shared_ddb_sqs_api": 113.5
+    },
+    {
+      "turns_per_month": 200000000,
+      "peak_rps": 304.4,
+      "lambda_512mb_x86": 81.6,
+      "lambda_512mb_arm": 73.4,
+      "fargate_0.5vcpu_1gb": 54.06,
+      "fargate_tasks": 3,
+      "shared_ddb_sqs_api": 454.0
+    }
+  ],
+  "breakeven_turns_per_month_arm": 98201634
+}

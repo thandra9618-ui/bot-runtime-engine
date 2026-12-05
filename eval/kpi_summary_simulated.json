@@ -1,0 +1,31 @@
+{
+  "sessions": 2000,
+  "engaged_sessions": 2000,
+  "user_turns": 7365,
+  "containment_rate": 0.802,
+  "handover_rate": 0.198,
+  "fallback_rate_per_turn": 0.0576,
+  "flow_completion_rate": 0.8224,
+  "backend_success_rate": 0.912,
+  "avg_turns_per_session": 3.68,
+  "mean_intent_confidence": 0.84,
+  "intents": {
+    "thanks": 1181,
+    "check_order_status": 935,
+    "goodbye": 929,
+    "greeting": 583,
+    "change_address": 410,
+    "cancel_order": 253,
+    "book_callback": 226
+  },
+  "handover_reasons": {
+    "customer_requested": 132,
+    "repeated_fallback": 121,
+    "slot_retries_exceeded": 91,
+    "frustration_detected": 52
+  },
+  "fallback_reasons": {
+    "no_intent": 242,
+    "slot_not_filled": 182
+  }
+}

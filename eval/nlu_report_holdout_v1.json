@@ -1,0 +1,148 @@
+{
+  "n": 38,
+  "accuracy": 0.8947,
+  "macro_f1": 0.9283,
+  "safe_misses": 3,
+  "wrong_intent": 1,
+  "per_intent": {
+    "affirm": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "book_callback": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "cancel_flow": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "cancel_order": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "change_address": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.889,
+      "support": 4
+    },
+    "check_order_status": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.667,
+      "support": 6
+    },
+    "deny": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "fallback": {
+      "precision": 0.571,
+      "recall": 1.0,
+      "f1": 0.727,
+      "support": 4
+    },
+    "goodbye": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "speak_to_agent": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "support": 4
+    },
+    "thanks": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    }
+  },
+  "errors": [
+    {
+      "utterance": "my order still hasn't arrived",
+      "expected": "check_order_status",
+      "predicted": "fallback",
+      "confidence": 0.4
+    },
+    {
+      "utterance": "any update on my delivery",
+      "expected": "check_order_status",
+      "predicted": "change_address",
+      "confidence": 0.451
+    },
+    {
+      "utterance": "when is my package coming",
+      "expected": "check_order_status",
+      "predicted": "fallback",
+      "confidence": 0.0
+    },
+    {
+      "utterance": "i need to talk to customer service",
+      "expected": "speak_to_agent",
+      "predicted": "fallback",
+      "confidence": 0.0
+    }
+  ],
+  "confusion": {
+    "greeting": {
+      "greeting": 3
+    },
+    "goodbye": {
+      "goodbye": 2
+    },
+    "thanks": {
+      "thanks": 2
+    },
+    "check_order_status": {
+      "check_order_status": 3,
+      "fallback": 2,
+      "change_address": 1
+    },
+    "change_address": {
+      "change_address": 4
+    },
+    "cancel_order": {
+      "cancel_order": 3
+    },
+    "book_callback": {
+      "book_callback": 3
+    },
+    "speak_to_agent": {
+      "speak_to_agent": 3,
+      "fallback": 1
+    },
+    "affirm": {
+      "affirm": 3
+    },
+    "deny": {
+      "deny": 2
+    },
+    "cancel_flow": {
+      "cancel_flow": 2
+    },
+    "fallback": {
+      "fallback": 4
+    }
+  }
+}

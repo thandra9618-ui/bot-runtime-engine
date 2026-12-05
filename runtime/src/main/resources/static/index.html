@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot runtime: test chat</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#6b7385; --bot:#eef1f6; --me:#2f5bea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); display:flex; justify-content:center; }
+  main { width:min(720px,100%); padding:24px; display:grid; grid-template-columns: 1fr 220px; gap:16px; }
+  #chat { background:var(--card); border-radius:12px; padding:16px; height:70vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:80%; padding:8px 12px; border-radius:12px; white-space:pre-wrap; }
+  .bot { background:var(--bot); align-self:flex-start; }
+  .me { background:var(--me); color:#fff; align-self:flex-end; }
+  form { grid-column:1; display:flex; gap:8px; }
+  input { flex:1; padding:10px 12px; border:1px solid #d6dae3; border-radius:8px; font:inherit; }
+  button { padding:10px 16px; border:0; border-radius:8px; background:var(--me); color:#fff; font:inherit; cursor:pointer; }
+  aside { grid-row: 1 / span 2; grid-column:2; background:var(--card); border-radius:12px; padding:16px; font-size:13px; }
+  aside dt { color:var(--muted); margin-top:8px; }
+  aside dd { margin:0; font-family:ui-monospace, monospace; word-break:break-all; }
+  @media (max-width:640px) { main { grid-template-columns:1fr; } aside { grid-row:auto; grid-column:1; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="chat" aria-live="polite"></section>
+  <aside>
+    <strong>Runtime state</strong>
+    <dl>
+      <dt>Session</dt><dd id="sid">-</dd>
+      <dt>State</dt><dd id="state">-</dd>
+      <dt>Intent (confidence)</dt><dd id="intent">-</dd>
+      <dt>Slots</dt><dd id="slots">-</dd>
+    </dl>
+    <button id="reset" type="button">New conversation</button>
+  </aside>
+  <form id="form">
+    <input id="text" autocomplete="off" placeholder="e.g. change my delivery address" maxlength="1000" required>
+    <button>Send</button>
+  </form>
+</main>
+<script>
+const API = "/api/v1/conversations";
+let sessionId = null;
+const $ = (id) => document.getElementById(id);
+
+function add(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;              // textContent, never innerHTML: user text is untrusted
+  $("chat").appendChild(div);
+  $("chat").scrollTop = $("chat").scrollHeight;
+}
+
+async function refresh() {
+  const s = await (await fetch(`${API}/${sessionId}`)).json();
+  $("state").textContent = s.state;
+  $("slots").textContent = JSON.stringify(s.slots);
+}
+
+async function start() {
+  $("chat").innerHTML = "";
+  const r = await (await fetch(API, { method: "POST" })).json();
+  sessionId = r.sessionId;
+  $("sid").textContent = sessionId.slice(0, 8);
+  add(r.reply, "bot");
+  await refresh();
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!text) return;
+  $("text").value = "";
+  add(text, "me");
+  const res = await fetch(`${API}/${sessionId}/messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messageId: crypto.randomUUID(), text }),
+  });
+  const r = await res.json();
+  if (!res.ok) { add(`Error ${res.status}: ${r.detail}`, "bot"); return; }
+  add(r.reply, "bot");
+  $("intent").textContent = r.intent ? `${r.intent} (${r.confidence})` : "-";
+  await refresh();
+});
+
+$("reset").addEventListener("click", start);
+start();
+</script>
+</body>
+</html>

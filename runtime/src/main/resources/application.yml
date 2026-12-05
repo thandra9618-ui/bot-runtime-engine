@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: bot-runtime
+  profiles:
+    default: local
+  threads:
+    virtual:
+      enabled: true   # Java 21 virtual threads: cheap blocking I/O to DynamoDB/SQS per request
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+runtime:
+  session-ttl: PT24H
+  analytics-url: ${ANALYTICS_URL:}
+  dynamodb:
+    table: ${SESSION_TABLE:bot-sessions}
+  sqs:
+    queue-url: ${EVENTS_QUEUE_URL:}
+
+aws:
+  region: ${AWS_REGION:eu-west-1}
+  endpoint: ${AWS_ENDPOINT:}

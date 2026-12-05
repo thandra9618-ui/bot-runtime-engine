@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Bot runtime data plane - DynamoDB session table (TTL, PITR), SQS event queue with a
+  dead-letter queue, and a least-privilege IAM policy for the runtime service.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, uat, prod]
+
+Resources:
+  SessionTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub "bot-sessions-${Stage}"
+      BillingMode: PAY_PER_REQUEST          # spiky contact-centre traffic; no capacity planning
+      AttributeDefinitions:
+        - { AttributeName: sessionId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: sessionId, KeyType: HASH }
+      TimeToLiveSpecification:
+        AttributeName: expiresAt              # epoch seconds, written on every turn
+        Enabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  EventsDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "bot-events-dlq-${Stage}"
+      MessageRetentionPeriod: 1209600         # 14 days to inspect poison messages
+      SqsManagedSseEnabled: true
+
+  EventsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "bot-events-${Stage}"
+      VisibilityTimeout: 60
+      ReceiveMessageWaitTimeSeconds: 20       # long polling: fewer empty receives, lower cost
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt EventsDeadLetterQueue.Arn
+        maxReceiveCount: 5
+
+  DlqNotEmptyAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Analytics events are failing ingestion
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt EventsDeadLetterQueue.QueueName }]
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+
+  RuntimePolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Least privilege for the bot runtime (point reads/writes + publish only)
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: [dynamodb:GetItem, dynamodb:PutItem]
+            Resource: !GetAtt SessionTable.Arn
+          - Effect: Allow
+            Action: [sqs:SendMessage]
+            Resource: !GetAtt EventsQueue.Arn
+
+  AnalyticsConsumerPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Analytics consumer reads and deletes events only
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+            Resource: !GetAtt EventsQueue.Arn
+
+Outputs:
+  SessionTableName:
+    Value: !Ref SessionTable
+  EventsQueueUrl:
+    Value: !Ref EventsQueue
+  RuntimePolicyArn:
+    Value: !Ref RuntimePolicy

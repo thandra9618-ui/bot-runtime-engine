@@ -1,0 +1,195 @@
+{
+  "n": 52,
+  "accuracy": 0.7885,
+  "macro_f1": 0.8428,
+  "safe_misses": 11,
+  "wrong_intent": 0,
+  "per_intent": {
+    "affirm": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "book_callback": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889,
+      "support": 5
+    },
+    "cancel_flow": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "cancel_order": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889,
+      "support": 5
+    },
+    "change_address": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 6
+    },
+    "check_order_status": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1": 0.769,
+      "support": 8
+    },
+    "deny": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+    },
+    "fallback": {
+      "precision": 0.267,
+      "recall": 1.0,
+      "f1": 0.421,
+      "support": 4
+    },
+    "goodbye": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "support": 4
+    },
+    "speak_to_agent": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889,
+      "support": 5
+    },
+    "thanks": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    }
+  },
+  "errors": [
+    {
+      "utterance": "hiya",
+      "expected": "greeting",
+      "predicted": "fallback",
+      "confidence": 0.0
+    },
+    {
+      "utterance": "ok thanks bye",
+      "expected": "goodbye",
+      "predicted": "fallback",
+      "confidence": 0.299
+    },
+    {
+      "utterance": "what's the status of my delivery",
+      "expected": "check_order_status",
+      "predicted": "fallback",
+      "confidence": 0.0
+    },
+    {
+      "utterance": "is my package on the way",
+      "expected": "check_order_status",
+      "predicted": "fallback",
+      "confidence": 0.0
+    },
+    {
+      "utterance": "i ordered last week and nothing has come",
+      "expected": "check_order_status",
+      "predicted": "fallback",
+      "confidence": 0.4
+    },
+    {
+      "utterance": "my eircode is wrong on the order",
+      "expected": "change_address",
+      "predicted": "fallback",
+      "confidence": 0.32
+    },
+    {
+      "utterance": "can i redirect my parcel",
+      "expected": "change_address",
+      "predicted": "fallback",
+      "confidence": 0.381
+    },
+    {
+      "utterance": "stop my order from being sent",
+      "expected": "cancel_order",
+      "predicted": "fallback",
+      "confidence": 0.301
+    },
+    {
+      "utterance": "please phone me on 087 123 4567",
+      "expected": "book_callback",
+      "predicted": "fallback",
+      "confidence": 0.301
+    },
+    {
+      "utterance": "put me through to customer service",
+      "expected": "speak_to_agent",
+      "predicted": "fallback",
+      "confidence": 0.0
+    },
+    {
+      "utterance": "no thanks",
+      "expected": "deny",
+      "predicted": "fallback",
+      "confidence": 0.412
+    }
+  ],
+  "confusion": {
+    "greeting": {
+      "fallback": 1,
+      "greeting": 3
+    },
+    "goodbye": {
+      "fallback": 1,
+      "goodbye": 2
+    },
+    "thanks": {
+      "thanks": 2
+    },
+    "check_order_status": {
+      "check_order_status": 5,
+      "fallback": 3
+    },
+    "change_address": {
+      "change_address": 4,
+      "fallback": 2
+    },
+    "cancel_order": {
+      "cancel_order": 4,
+      "fallback": 1
+    },
+    "book_callback": {
+      "book_callback": 4,
+      "fallback": 1
+    },
+    "speak_to_agent": {
+      "speak_to_agent": 4,
+      "fallback": 1
+    },
+    "affirm": {
+      "affirm": 4
+    },
+    "deny": {
+      "fallback": 1,
+      "deny": 2
+    },
+    "cancel_flow": {
+      "cancel_flow": 3
+    },
+    "fallback": {
+      "fallback": 4
+    }
+  }
+}

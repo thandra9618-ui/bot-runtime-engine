@@ -1,0 +1,54 @@
+# DEV set: used for error analysis when tuning intent vocabulary (v1 -> v2).
+# utterance<TAB>expected_intent
+hiya	greeting
+hello there	greeting
+good afternoon	greeting
+hey, quick question	greeting
+ok thanks bye	goodbye
+that's all, goodbye	goodbye
+see you later	goodbye
+cheers, thanks a million	thanks
+thank you so much	thanks
+my parcel hasn't arrived yet	check_order_status
+when will my order arrive	check_order_status
+can you track order 553201	check_order_status
+what's the status of my delivery	check_order_status
+has my order shipped	check_order_status
+is my package on the way	check_order_status
+i ordered last week and nothing has come	check_order_status
+where's my stuff	check_order_status
+i moved house, need to update my address	change_address
+please deliver to a different address	change_address
+my eircode is wrong on the order	change_address
+can i redirect my parcel	change_address
+change the delivery address to D02 X285	change_address
+send it to my work address instead	change_address
+i want to cancel order 123456	cancel_order
+please cancel it, i don't want it anymore	cancel_order
+can i get a refund and cancel	cancel_order
+cancel my purchase	cancel_order
+stop my order from being sent	cancel_order
+can you ring me tomorrow	book_callback
+i'd like a call back please	book_callback
+please phone me on 087 123 4567	book_callback
+book a callback for this afternoon	book_callback
+give me a call when you can	book_callback
+let me speak to a human	speak_to_agent
+i want an operator	speak_to_agent
+can i talk to someone real	speak_to_agent
+put me through to customer service	speak_to_agent
+transfer me to an agent now	speak_to_agent
+yes please	affirm
+yep that's correct	affirm
+sure, go for it	affirm
+that's right	affirm
+no thanks	deny
+nope	deny
+no, that's wrong	deny
+never mind	cancel_flow
+forget it	cancel_flow
+let's start over	cancel_flow
+what's the weather like	fallback
+do you sell bicycles	fallback
+asdfgh	fallback
+tell me a joke	fallback
